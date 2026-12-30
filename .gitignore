@@ -1,0 +1,42 @@
+# 模型权重、训练断点与打包文件
+/checkpoints/
+/*_checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.tmp
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+
+# 原始语料与预处理数据，保留 tokenizer.json
+/minimind_dataset/
+/data/
+/*_data/
+*.jsonl
+*.bin
+
+# 训练日志与运行记录
+*.log
+*.pid
+nohup.out
+/runs/
+/wandb/
+
+# Python 缓存与本地环境
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# 编辑器与系统文件
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
