@@ -1,5 +1,7 @@
 # MiKuGPT
 
+[在魔搭 ModelScope 下载 MiKuGPT-25M 权重和分词器](https://modelscope.cn/models/LanceJ/MiKuGPT-25M)
+
 用 PyTorch 从零实现并训练了一个 **25.45M 参数的中文 GPT**。这个项目记录了从训练分词器、预训练到指令微调和偏好对齐的完整过程，最后用同一套对话脚本测试不同阶段的模型。
 
 模型采用 Decoder-only Transformer，共 6 层，每层 8 个注意力头，隐藏维度为 512，上下文长度为 768 个 Token。输入嵌入层和输出层共享权重。训练使用单张 RTX 3090（24 GB）和 BF16 混合精度。
@@ -17,9 +19,18 @@
 
 **LoRA 和 DPO 是两个独立实验**，都从 SFT 的最佳权重开始。DPO 模型在 133 对验证样本上的偏好准确率为 63.16%。这个指标只衡量回答偏好，各阶段的验证损失也不能直接横向比较。
 
+## 下载模型
+
+在项目根目录运行以下命令，从魔搭下载预训练、SFT、医疗 LoRA 和 DPO 权重以及分词器。文件会按下方推理命令使用的目录结构保存。
+
+```bash
+python -m pip install modelscope-hub
+ms-hub download LanceJ/MiKuGPT-25M checkpoints/best.pt sft_checkpoints/best.pt lora_checkpoints/best.pt dpo_checkpoints/best.pt tokenizer.json --local-dir .
+```
+
 ## 本地对话
 
-在项目根目录准备好 `tokenizer.json` 和对应的模型权重后，任选一条命令运行。医疗 LoRA 需要同时加载 SFT 权重。
+任选一条命令运行。医疗 LoRA 需要同时加载 SFT 权重。
 
 ```bash
 python chat.py --model_path ./sft_checkpoints/best.pt
